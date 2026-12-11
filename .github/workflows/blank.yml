@@ -23,6 +23,14 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Unzip project if uploaded as a zip
+        run: |
+          shopt -s nullglob
+          for z in *.zip; do
+            echo "জিপ খোলা হচ্ছে: $z"
+            unzip -o -q "$z" -d "_unzipped_${z%.zip}"
+          done
+
       - name: Build debug APK
         run: |
           FILE=$(find . -name settings.gradle -not -path './.git/*' | head -n 1)
@@ -41,3 +49,4 @@ jobs:
         with:
           name: JD-BANGLA-VOICE-apk
           path: '**/build/outputs/apk/debug/*.apk'
+          
