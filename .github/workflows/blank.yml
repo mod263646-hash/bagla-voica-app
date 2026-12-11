@@ -42,7 +42,14 @@ jobs:
           DIR=$(dirname "$FILE")
           echo "প্রজেক্ট ফোল্ডার: $DIR"
           cd "$DIR"
-          gradle assembleDebug --no-daemon
+          for i in 1 2 3 4; do
+            if gradle assembleDebug --no-daemon; then
+              exit 0
+            fi
+            echo "বিল্ড হয়নি (চেষ্টা $i/4)। ৪০ সেকেন্ড পর আবার চেষ্টা হবে..."
+            sleep 40
+          done
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
